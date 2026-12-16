@@ -126,5 +126,9 @@ public class PublicDnsResolver implements Dns {
     public static Dns cloudflare() {
         return new PublicDnsResolver("1.1.1.1", "1.0.0.1", 5);
     }
+
+    public static Dns quad9() {
+        return new PublicDnsResolver("9.9.9.9", "149.112.112.112", 5);
+    }
 }
 
