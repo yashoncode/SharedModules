@@ -670,10 +670,10 @@ public class FileHelpers {
         }
 
         String result = null;
-        try {
-            result = toString(new FileInputStream(source));
-        } catch (FileNotFoundException e) {
-            Log.e(TAG, "File not found: %s", source.getAbsolutePath());
+        try (InputStream in = new FileInputStream(source)) {
+            result = toString(in);
+        } catch (IOException e) {
+            Log.e(TAG, "Unable to read %s: %s", source.getAbsolutePath(), e.getMessage());
         }
         return result;
     }
